@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINTERKLAAS: SHADOW WAR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d18;color:white;
+ font-family:Arial,sans-serif;overflow:hidden;
+}
+#game{
+ width:100vw;height:100vh;position:relative;
+ background:linear-gradient(#263b55 0%,#8c5c46 65%,#30232a 100%);
+}
+#top{
+ display:flex;justify-content:space-between;padding:18px 5%;
+ background:#120f1cdd;
+}
+.health{width:35%;height:18px;background:#401d27;border:2px solid white}
+.health div{height:100%;background:#d32f3f;width:100%;transition:.2s}
+#arena{
+ position:absolute;bottom:0;width:100%;height:65%;
+ background:linear-gradient(transparent 65%,#49372d 65%);
+}
+#ground{
+ position:absolute;bottom:0;width:100%;height:22%;
+ background:repeating-linear-gradient(90deg,#544033 0 70px,#604936 70px 140px);
+ border-top:5px solid #94704b;
+}
+.fighter{
+ position:absolute;bottom:22%;width:125px;height:230px;
+}
+#player{left:20%}
+#enemy{right:20%}
+.head{
+ position:absolute;top:0;left:34px;width:58px;height:62px;
+ background:#d8aa80;border-radius:48% 48% 42% 42%;
+ border:3px solid #392a29;
+}
+.beard{
+ position:absolute;top:42px;left:31px;width:65px;height:65px;
+ background:#eee7d9;border-radius:15px 15px 50% 50%;
+}
+.body{
+ position:absolute;top:62px;left:18px;width:90px;height:115px;
+ background:#b51e2d;border:4px solid #e8c77d;
+ border-radius:15px 15px 5px 5px;
+}
+#enemy .body{background:#24212b}
+#enemy .head{background:#b77e58}
+#enemy .beard{display:none}
+.hat{
+ position:absolute;top:-18px;left:26px;width:75px;height:28px;
+ background:#b51e2d;border-radius:50% 50% 5px 5px;
+ border-bottom:5px solid white;
+}
+.staff{
+ position:absolute;top:58px;left:105px;width:8px;height:175px;
+ background:#d7ad52;transform:rotate(-8deg);
+}
+.staff:before{
+ content:"";position:absolute;top:-20px;left:-9px;
+ width:25px;height:25px;border:6px solid #e3bd61;
+ border-radius:50%;
+}
+.piet-hat{
+ position:absolute;top:-17px;left:25px;width:72px;height:28px;
+ background:#267d9b;border-radius:50% 50% 5px 5px;
+ border-bottom:5px solid #e5c27c;
+}
+.feather{
+ position:absolute;top:-48px;left:55px;width:13px;height:45px;
+ background:#e9b63d;border-radius:100% 0 100% 0;
+ transform:rotate(15deg);
+}
+.legs{
+ position:absolute;top:170px;left:28px;width:25px;height:55px;
+ background:#27212b;box-shadow:42px 0 #27212b;
+}
+#enemy .legs{background:#29242e;box-shadow:42px 0 #29242e}
+#menu{
+ position:absolute;inset:0;z-index:5;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(#100d18eF,#100d18eF);
+}
+.panel{
+ width:min(520px,92%);padding:35px;text-align:center;
+ background:#211a2b;border:2px solid #bd9149;
+ box-shadow:0 0 40px #000;
+}
+h1{color:#e7bd65;font-size:clamp(28px,5vw,48px);margin:0 0 10px}
+button{
+ display:block;width:100%;padding:13px;margin:10px 0;
+ background:#9f2636;color:white;border:1px solid #e5bd69;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#c0394b}
+#controls{
+ position:absolute;bottom:20px;left:0;width:100%;
+ display:flex;justify-content:center;gap:12px;z-index:2;
+}
+#controls button{width:130px;margin:0}
+#message{
+ position:absolute;top:25%;width:100%;text-align:center;
+ font-size:22px;font-weight:bold;text-shadow:2px 2px 5px black;
+}
+#chapter{
+ position:absolute;top:90px;width:100%;text-align:center;
+ color:#f0d08a;font-size:19px;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="game">
+ <div id="top">
+  <div style="width:40%">
+   <b id="playerName">Sinterklaas</b>
+   <div class="health"><div id="playerHP"></div></div>
+  </div>
+  <div style="width:40%;text-align:right">
+   <b id="enemyName">Piet</b>
+   <div class="health"><div id="enemyHP"></div></div>
+  </div>
+ </div>
+
+ <div id="chapter">HOOFDSTUK 1 — SPANJE</div>
+ <div id="message"></div>
+
+ <div id="arena">
+  <div id="ground"></div>
+
+  <div class="fighter" id="player">
+   <div class="hat"></div>
+   <div class="head"></div>
+   <div class="beard"></div>
+   <div class="body"></div>
+   <div class="staff"></div>
+   <div class="legs"></div>
+  </div>
+
+  <div class="fighter" id="enemy">
+   <div class="piet-hat"></div>
+   <div class="feather"></div>
+   <div class="head"></div>
+   <div class="body"></div>
+   <div class="legs"></div>
+  </div>
+ </div>
+
+ <div id="controls" class="hidden">
+  <button onclick="attack()">⚔️ <span data-i="attack">Aanvallen</span></button>
+  <button onclick="throwFood()">🥜 <span data-i="throw">Pepernoten</span></button>
+  <button onclick="block()">🛡️ <span data-i="block">Verdedigen</span></button>
+ </div>
+
+ <div id="menu">
+  <div class="panel">
+   <h1>SINTERKLAAS</h1>
+   <h2 style="color:#d7ad52">SHADOW WAR</h2>
+   <p id="subtitle">De strijd om Nederland begint.</p>
+   <button onclick="startStory()" id="storyBtn">Verhaalmodus</button>
+   <button onclick="startTournament()" id="tournamentBtn">Toernooi</button>
+   <button onclick="startSurvival()" id="survivalBtn">Overleven</button>
+   <button onclick="changeLanguage()" id="languageBtn">Taal: Nederlands</button>
+   <p style="color:#a99daf;font-size:12px">Een fan-made browsergame</p>
+  </div>
+ </div>
+</div>
+
+<script>
+const translations={
+ nl:{
+  subtitle:"De strijd om Nederland begint.",
+  story:"Verhaalmodus",tournament:"Toernooi",survival:"Overleven",
+  language:"Taal: Nederlands",attack:"Aanvallen",throw:"Pepernoten",
+  block:"Verdedigen",chapters:["SPANJE","STOOMBOOT","AMSTERDAM"],
+  enemies:["Piet","Zwarte Piet","Neuk Piet","Santa Claus"],
+  dialogues:[
+   "Je komt hier niet langs, Sinterklaas!",
+   "De stoomboot is van ons!",
+   "Nederland wordt van mij!"
+  ],
+  win:"Gewonnen!",lose:"Je bent verslagen!",
+  next:"Volgende tegenstander!",complete:"Je hebt Nederland gered!",
+  intro:"Versla de bewakers om verder te komen."
+ },
+ ru:{
+  subtitle:"Битва за Нидерланды начинается.",
+  story:"Сюжет",tournament:"Турнир",survival:"Выживание",
+  language:"Язык: Русский",attack:"Атака",throw:"Пепернотен",
+  block:"Защита",chapters:["ИСПАНИЯ","ПАРОХОД","АМСТЕРДАМ"],
+  enemies:["Пит","Чёрный Пит","Нойк Пит","Санта-Клаус"],
+  dialogues:[
+   "Ты не пройдёшь, Синтерклаас!",
+   "Пароход теперь наш!",
+   "Нидерланды будут моими!"
+  ],
+  win:"Победа!",lose:"Ты проиграл!",
+  next:"Следующий противник!",complete:"Ты спас Нидерланды!",
+  intro:"Победи охранников, чтобы продолжить."
+ },
+ en:{
+  subtitle:"The battle for the Netherlands begins.",
+  story:"Story Mode",tournament:"Tournament",survival:"Survival",
+  language:"Language: English",attack:"Attack",throw:"Pepernoten",
+  block:"Defend",chapters:["SPAIN","STEAMBOAT","AMSTERDAM"],
+  enemies:["Piet","Black Piet","Neuk Piet","Santa Claus"],
+  dialogues:[
+   "You shall not pass, Sinterklaas!",
+   "The steamboat belongs to us!",
+   "The Netherlands will be mine!"
+  ],
+  win:"Victory!",lose:"You were defeated!",
+  next:"Next opponent!",complete:"You saved the Netherlands!",
+  intro:"Defeat the guards to continue."
+ }
+};
+
+let language=localStorage.getItem("sw-language")||"nl";
+let mode="story",chapter=0,enemyIndex=0;
+let hp=100,enemyHp=100,blocking=false,gameActive=false;
+let enemiesDefeated=0;
+
+function t(){return translations[language]}
+function updateLanguage(){
+ document.documentElement.lang=language;
+ document.getElementById("subtitle").textContent=t().subtitle;
+ document.getElementById("storyBtn").textContent=t().story;
+ document.getElementById("tournamentBtn").textContent=t().tournament;
+ document.getElementById("survivalBtn").textContent=t().survival;
+ document.getElementById("languageBtn").textContent=t().language;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  el.textContent=t()[el.dataset.i];
+ });
+}
+function changeLanguage(){
+ language=language==="nl"?"ru":language==="ru"?"en":"nl";
+ localStorage.setItem("sw-language",language);
+ updateLanguage();
+}
+function showMenu(){
+ document.getElementById("menu").classList.remove("hidden");
+ document.getElementById("controls").classList.add("hidden");
+ gameActive=false;
+}
+function startStory(){
+ mode="story";chapter=0;enemyIndex=0;startFight();
+}
+function startTournament(){
+ mode="tournament";chapter=0;enemyIndex=0;startFight();
+}
+function startSurvival(){
+ mode="survival";chapter=0;enemyIndex=0;startFight();
+}
+function startFight(){
+ hp=100;enemyHp=100;blocking=false;gameActive=true;
+ document.getElementById("menu").classList.add("hidden");
+ document.getElementById("controls").classList.remove("hidden");
+ updateHUD();
+ showMessage(t().intro);
+}
+function updateHUD(){
+ document.getElementById("playerHP").style.width=hp+"%";
+ document.getElementById("enemyHP").style.width=enemyHp+"%";
+ document.getElementById("playerName").textContent="Sinterklaas";
+ document.getElementById("enemyName").textContent=currentEnemy();
+ document.getElementById("chapter").textContent=
+  "HOOFDSTUK "+(chapter+1)+" — "+t().chapters[chapter%3];
+ document.getElementById("enemy").style.filter=
+  enemyIndex===1?"brightness(.7)":"none";
+}
+function currentEnemy(){
+ if(mode==="story"){
+  if(chapter===0)return t().enemies[0];
+  if(chapter===1)return t().enemies[2];
+  return t().enemies[3];
+ }
+ return t().enemies[enemyIndex%3];
+}
+function showMessage(message){
+ document.getElementById("message").textContent=message;
+}
+function attack(){
+ if(!gameActive)return;
+ enemyHp-=18+Math.floor(Math.random()*9);
+ animate("player");
+ if(enemyHp<=0){enemyHp=0;updateHUD();victory();return}
+ enemyTurn();updateHUD();
+}
+function throwFood(){
+ if(!gameActive)return;
+ enemyHp-=12;
+ showMessage("🥜");
+ if(enemyHp<=0){enemyHp=0;updateHUD();victory();return}
+ enemyTurn();updateHUD();
+}
+function block(){
+ if(!gameActive)return;
+ blocking=true;
+ showMessage("🛡️");
+ setTimeout(()=>blocking=false,1000);
+}
+function animate(id){
+ const el=document.getElementById(id);
+ el.style.transform="translateX("+ (id==="player"?35:-35)+"px)";
+ setTimeout(()=>el.style.transform="",150);
+}
+function enemyTurn(){
+ if(!gameActive)return;
+ let damage=blocking?3:12+Math.floor(Math.random()*7);
+ hp=Math.max(0,hp-damage);
+ blocking=false;
+ animate("enemy");
+ if(hp<=0){
+  gameActive=false;showMessage(t().lose);
+  setTimeout(showMenu,1800);
+ }
+ updateHUD();
+}
+function victory(){
+ gameActive=false;
+ enemiesDefeated++;
+ showMessage(t().win);
+ setTimeout(()=>{
+  if(mode==="story"){
+   if(chapter===0){
+    enemyIndex++;
+    if(enemyIndex<6){startFight();return}
+    chapter=1;enemyIndex=0;
+   }else if(chapter===1){
+    chapter=2;enemyIndex=0;
+   }else{
+    showMessage(t().complete);
+    setTimeout(showMenu,2200);return;
+   }
+  }else if(mode==="tournament"){
+   enemyIndex++;
+   if(enemyIndex>=5){showMessage(t().complete);setTimeout(showMenu,2200);return}
+  }else{
+   enemyIndex++;
+  }
+  showMessage(t().next);
+  startFight();
+ },1300);
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="j"||e.key==="J")attack();
+ if(e.key==="k"||e.key==="K")throwFood();
+ if(e.key==="l"||e.key==="L")block();
+});
+updateLanguage();
+updateHUD();
+</script>
+</body>
+</html>
