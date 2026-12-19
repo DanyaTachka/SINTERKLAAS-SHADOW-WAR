@@ -3,357 +3,348 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SINTERKLAAS: SHADOW WAR</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinterklaas: Shadow War 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#100d18;color:white;
- font-family:Arial,sans-serif;overflow:hidden;
-}
-#game{
- width:100vw;height:100vh;position:relative;
- background:linear-gradient(#263b55 0%,#8c5c46 65%,#30232a 100%);
-}
-#top{
- display:flex;justify-content:space-between;padding:18px 5%;
- background:#120f1cdd;
-}
-.health{width:35%;height:18px;background:#401d27;border:2px solid white}
-.health div{height:100%;background:#d32f3f;width:100%;transition:.2s}
-#arena{
- position:absolute;bottom:0;width:100%;height:65%;
- background:linear-gradient(transparent 65%,#49372d 65%);
-}
-#ground{
- position:absolute;bottom:0;width:100%;height:22%;
- background:repeating-linear-gradient(90deg,#544033 0 70px,#604936 70px 140px);
- border-top:5px solid #94704b;
-}
-.fighter{
- position:absolute;bottom:22%;width:125px;height:230px;
-}
-#player{left:20%}
-#enemy{right:20%}
-.head{
- position:absolute;top:0;left:34px;width:58px;height:62px;
- background:#d8aa80;border-radius:48% 48% 42% 42%;
- border:3px solid #392a29;
-}
-.beard{
- position:absolute;top:42px;left:31px;width:65px;height:65px;
- background:#eee7d9;border-radius:15px 15px 50% 50%;
-}
-.body{
- position:absolute;top:62px;left:18px;width:90px;height:115px;
- background:#b51e2d;border:4px solid #e8c77d;
- border-radius:15px 15px 5px 5px;
-}
-#enemy .body{background:#24212b}
-#enemy .head{background:#b77e58}
-#enemy .beard{display:none}
-.hat{
- position:absolute;top:-18px;left:26px;width:75px;height:28px;
- background:#b51e2d;border-radius:50% 50% 5px 5px;
- border-bottom:5px solid white;
-}
-.staff{
- position:absolute;top:58px;left:105px;width:8px;height:175px;
- background:#d7ad52;transform:rotate(-8deg);
-}
-.staff:before{
- content:"";position:absolute;top:-20px;left:-9px;
- width:25px;height:25px;border:6px solid #e3bd61;
- border-radius:50%;
-}
-.piet-hat{
- position:absolute;top:-17px;left:25px;width:72px;height:28px;
- background:#267d9b;border-radius:50% 50% 5px 5px;
- border-bottom:5px solid #e5c27c;
-}
-.feather{
- position:absolute;top:-48px;left:55px;width:13px;height:45px;
- background:#e9b63d;border-radius:100% 0 100% 0;
- transform:rotate(15deg);
-}
-.legs{
- position:absolute;top:170px;left:28px;width:25px;height:55px;
- background:#27212b;box-shadow:42px 0 #27212b;
-}
-#enemy .legs{background:#29242e;box-shadow:42px 0 #29242e}
-#menu{
- position:absolute;inset:0;z-index:5;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(#100d18eF,#100d18eF);
-}
-.panel{
- width:min(520px,92%);padding:35px;text-align:center;
- background:#211a2b;border:2px solid #bd9149;
- box-shadow:0 0 40px #000;
-}
-h1{color:#e7bd65;font-size:clamp(28px,5vw,48px);margin:0 0 10px}
-button{
- display:block;width:100%;padding:13px;margin:10px 0;
- background:#9f2636;color:white;border:1px solid #e5bd69;
- font-size:17px;font-weight:bold;cursor:pointer;
-}
-button:hover{background:#c0394b}
-#controls{
- position:absolute;bottom:20px;left:0;width:100%;
- display:flex;justify-content:center;gap:12px;z-index:2;
-}
-#controls button{width:130px;margin:0}
-#message{
- position:absolute;top:25%;width:100%;text-align:center;
- font-size:22px;font-weight:bold;text-shadow:2px 2px 5px black;
-}
-#chapter{
- position:absolute;top:90px;width:100%;text-align:center;
- color:#f0d08a;font-size:19px;
-}
-.hidden{display:none!important}
+body{margin:0;background:#100e18;color:white;font-family:Arial;overflow:hidden}
+canvas{display:block;width:100%;height:100vh;touch-action:none}
+#hud{position:absolute;top:15px;left:5%;right:5%;display:flex;justify-content:space-between;gap:25px;pointer-events:none}
+.playerhud{width:42%;text-shadow:2px 2px 4px #000}
+.playerhud:last-child{text-align:right}
+.bar{height:17px;background:#401d27;border:2px solid #e8d5a5;margin-top:5px}
+.bar div{height:100%;background:#c52e3e;width:100%;transition:width .15s}
+#timer{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:27px;color:#f5d58a;font-weight:bold}
+#message{position:absolute;top:25%;width:100%;text-align:center;font-size:26px;font-weight:bold;text-shadow:2px 2px 5px black}
+#menu{position:absolute;inset:0;background:#100e18ed;display:flex;align-items:center;justify-content:center}
+.panel{width:min(440px,90%);padding:30px;text-align:center;background:#211a2b;border:2px solid #c5a15b}
+h1{color:#e6c277;font-size:36px;margin:0}
+button{border:1px solid #d5b66e;background:#a32739;color:white;padding:13px;font-size:16px;font-weight:bold;cursor:pointer}
+.panel button{width:100%;margin-top:12px}
+button:active{background:#e2a04b}
+#mobile{position:absolute;bottom:22px;left:0;right:0;display:none;justify-content:space-between;padding:0 20px;pointer-events:none}
+.pad,.actions{display:flex;gap:8px;align-items:end;pointer-events:auto}
+.pad{display:grid;grid-template-columns:55px 55px 55px;grid-template-rows:55px 55px}
+.pad button,.actions button{width:55px;height:55px;padding:2px;border-radius:50%;background:#241c2dcc}
+.pad .up{grid-column:2}
+.pad .left{grid-column:1;grid-row:2}
+.pad .down{grid-column:2;grid-row:2}
+.pad .right{grid-column:3;grid-row:2}
+.actions{flex-wrap:wrap;width:130px;justify-content:end}
+.actions button{background:#92283b}
+#hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#ddd9;font-size:12px;pointer-events:none}
+@media(pointer:coarse){#mobile{display:flex}#hint{display:none}}
 </style>
 </head>
 <body>
-<div id="game">
- <div id="top">
-  <div style="width:40%">
-   <b id="playerName">Sinterklaas</b>
-   <div class="health"><div id="playerHP"></div></div>
-  </div>
-  <div style="width:40%;text-align:right">
-   <b id="enemyName">Piet</b>
-   <div class="health"><div id="enemyHP"></div></div>
-  </div>
+<canvas id="game"></canvas>
+
+<div id="hud">
+ <div class="playerhud">
+  <b>SINTERKLAAS</b>
+  <div class="bar"><div id="hp1"></div></div>
  </div>
-
- <div id="chapter">HOOFDSTUK 1 — SPANJE</div>
- <div id="message"></div>
-
- <div id="arena">
-  <div id="ground"></div>
-
-  <div class="fighter" id="player">
-   <div class="hat"></div>
-   <div class="head"></div>
-   <div class="beard"></div>
-   <div class="body"></div>
-   <div class="staff"></div>
-   <div class="legs"></div>
-  </div>
-
-  <div class="fighter" id="enemy">
-   <div class="piet-hat"></div>
-   <div class="feather"></div>
-   <div class="head"></div>
-   <div class="body"></div>
-   <div class="legs"></div>
-  </div>
+ <div class="playerhud">
+  <b id="enemyName">PIET</b>
+  <div class="bar"><div id="hp2"></div></div>
  </div>
+</div>
+<div id="timer">99</div>
+<div id="message"></div>
 
- <div id="controls" class="hidden">
-  <button onclick="attack()">⚔️ <span data-i="attack">Aanvallen</span></button>
-  <button onclick="throwFood()">🥜 <span data-i="throw">Pepernoten</span></button>
-  <button onclick="block()">🛡️ <span data-i="block">Verdedigen</span></button>
+<div id="mobile">
+ <div class="pad">
+  <button class="up" data-key="w">▲</button>
+  <button class="left" data-key="a">◀</button>
+  <button class="down" data-key="s">▼</button>
+  <button class="right" data-key="d">▶</button>
  </div>
+ <div class="actions">
+  <button data-action="hand">РУКА</button>
+  <button data-action="kick">НОГА</button>
+  <button data-action="throw">🥜</button>
+  <button data-action="block">🛡</button>
+ </div>
+</div>
+<div id="hint">WASD — движение · ЛКМ — рука · ПКМ — нога · Колёсико — pepernoten · Shift — блок</div>
 
- <div id="menu">
-  <div class="panel">
-   <h1>SINTERKLAAS</h1>
-   <h2 style="color:#d7ad52">SHADOW WAR</h2>
-   <p id="subtitle">De strijd om Nederland begint.</p>
-   <button onclick="startStory()" id="storyBtn">Verhaalmodus</button>
-   <button onclick="startTournament()" id="tournamentBtn">Toernooi</button>
-   <button onclick="startSurvival()" id="survivalBtn">Overleven</button>
-   <button onclick="changeLanguage()" id="languageBtn">Taal: Nederlands</button>
-   <p style="color:#a99daf;font-size:12px">Een fan-made browsergame</p>
-  </div>
+<div id="menu">
+ <div class="panel">
+  <h1>SINTERKLAAS</h1>
+  <h2 style="color:#c9a45f">SHADOW WAR 2.0</h2>
+  <p id="subtitle">De strijd begint!</p>
+  <button onclick="start()">START GEVECHT</button>
+  <button onclick="language()">LANGUAGE: NEDERLANDS</button>
  </div>
 </div>
 
 <script>
-const translations={
- nl:{
-  subtitle:"De strijd om Nederland begint.",
-  story:"Verhaalmodus",tournament:"Toernooi",survival:"Overleven",
-  language:"Taal: Nederlands",attack:"Aanvallen",throw:"Pepernoten",
-  block:"Verdedigen",chapters:["SPANJE","STOOMBOOT","AMSTERDAM"],
-  enemies:["Piet","Zwarte Piet","Neuk Piet","Santa Claus"],
-  dialogues:[
-   "Je komt hier niet langs, Sinterklaas!",
-   "De stoomboot is van ons!",
-   "Nederland wordt van mij!"
-  ],
-  win:"Gewonnen!",lose:"Je bent verslagen!",
-  next:"Volgende tegenstander!",complete:"Je hebt Nederland gered!",
-  intro:"Versla de bewakers om verder te komen."
- },
- ru:{
-  subtitle:"Битва за Нидерланды начинается.",
-  story:"Сюжет",tournament:"Турнир",survival:"Выживание",
-  language:"Язык: Русский",attack:"Атака",throw:"Пепернотен",
-  block:"Защита",chapters:["ИСПАНИЯ","ПАРОХОД","АМСТЕРДАМ"],
-  enemies:["Пит","Чёрный Пит","Нойк Пит","Санта-Клаус"],
-  dialogues:[
-   "Ты не пройдёшь, Синтерклаас!",
-   "Пароход теперь наш!",
-   "Нидерланды будут моими!"
-  ],
-  win:"Победа!",lose:"Ты проиграл!",
-  next:"Следующий противник!",complete:"Ты спас Нидерланды!",
-  intro:"Победи охранников, чтобы продолжить."
- },
- en:{
-  subtitle:"The battle for the Netherlands begins.",
-  story:"Story Mode",tournament:"Tournament",survival:"Survival",
-  language:"Language: English",attack:"Attack",throw:"Pepernoten",
-  block:"Defend",chapters:["SPAIN","STEAMBOAT","AMSTERDAM"],
-  enemies:["Piet","Black Piet","Neuk Piet","Santa Claus"],
-  dialogues:[
-   "You shall not pass, Sinterklaas!",
-   "The steamboat belongs to us!",
-   "The Netherlands will be mine!"
-  ],
-  win:"Victory!",lose:"You were defeated!",
-  next:"Next opponent!",complete:"You saved the Netherlands!",
-  intro:"Defeat the guards to continue."
- }
+const canvas=document.querySelector("#game");
+const ctx=canvas.getContext("2d");
+let W,H,ground;
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ W=innerWidth;H=innerHeight;ground=H*.78;
+}
+addEventListener("resize",resize);resize();
+
+const texts={
+ nl:{start:"De strijd begint!",win:"GEWONNEN!",lose:"VERSLAGEN!",next:"VOLGENDE TEGENSTANDER",lang:"LANGUAGE: NEDERLANDS"},
+ ru:{start:"Битва начинается!",win:"ПОБЕДА!",lose:"ПОРАЖЕНИЕ!",next:"СЛЕДУЮЩИЙ ПРОТИВНИК",lang:"ЯЗЫК: РУССКИЙ"},
+ en:{start:"The battle begins!",win:"VICTORY!",lose:"DEFEAT!",next:"NEXT OPPONENT",lang:"LANGUAGE: ENGLISH"}
 };
+let lang=localStorage.getItem("swlang")||"nl";
+function language(){
+ lang=lang==="nl"?"ru":lang==="ru"?"en":"nl";
+ localStorage.setItem("swlang",lang);
+ document.querySelector("#subtitle").textContent=texts[lang].start;
+ document.querySelector("#menu button:last-child").textContent=texts[lang].lang;
+}
+document.querySelector("#subtitle").textContent=texts[lang].start;
+document.querySelector("#menu button:last-child").textContent=texts[lang].lang;
 
-let language=localStorage.getItem("sw-language")||"nl";
-let mode="story",chapter=0,enemyIndex=0;
-let hp=100,enemyHp=100,blocking=false,gameActive=false;
-let enemiesDefeated=0;
+const keys={};
+let active=false,round=0,time=99,last=0;
+let particles=[],projectiles=[],shake=0;
 
-function t(){return translations[language]}
-function updateLanguage(){
- document.documentElement.lang=language;
- document.getElementById("subtitle").textContent=t().subtitle;
- document.getElementById("storyBtn").textContent=t().story;
- document.getElementById("tournamentBtn").textContent=t().tournament;
- document.getElementById("survivalBtn").textContent=t().survival;
- document.getElementById("languageBtn").textContent=t().language;
- document.querySelectorAll("[data-i]").forEach(el=>{
-  el.textContent=t()[el.dataset.i];
+function fighter(x,type){
+ return {
+  x,y:ground, vx:0,vy:0, hp:100,max:100,
+  type,face:type==="hero"?1:-1,
+  crouch:false,block:false,attack:0,
+  attackType:"",cool:0,stun:0,
+  frame:0,walk:0,air:false
+ };
+}
+let hero=fighter( W*.27,"hero");
+let enemy=fighter(W*.73,"enemy");
+
+function start(){
+ document.querySelector("#menu").style.display="none";
+ active=true;round=0;newRound();
+}
+function newRound(){
+ hero=fighter(W*.27,"hero");
+ enemy=fighter(W*.73,"enemy");
+ time=99;
+ document.querySelector("#message").textContent="";
+ document.querySelector("#enemyName").textContent=
+  ["PIET","ZWARTE PIET","NEUK PIET","SANTA CLAUS"][round%4];
+}
+function finish(win){
+ active=false;
+ document.querySelector("#message").textContent=
+  win?texts[lang].win:texts[lang].lose;
+ setTimeout(()=>{
+  document.querySelector("#menu").style.display="flex";
+  document.querySelector("#subtitle").textContent=texts[lang].next;
+ },1600);
+}
+
+function attack(f,type){
+ if(!active||f.cool>0||f.stun>0)return;
+ f.attack=.28;
+ f.attackType=type;
+ f.cool=.42;
+ f.frame=0;
+}
+function projectile(f){
+ if(!active||f.cool>0)return;
+ f.cool=.65;
+ projectiles.push({
+  x:f.x+f.face*35,y:f.y-80,
+  vx:f.face*520,owner:f
  });
 }
-function changeLanguage(){
- language=language==="nl"?"ru":language==="ru"?"en":"nl";
- localStorage.setItem("sw-language",language);
- updateLanguage();
-}
-function showMenu(){
- document.getElementById("menu").classList.remove("hidden");
- document.getElementById("controls").classList.add("hidden");
- gameActive=false;
-}
-function startStory(){
- mode="story";chapter=0;enemyIndex=0;startFight();
-}
-function startTournament(){
- mode="tournament";chapter=0;enemyIndex=0;startFight();
-}
-function startSurvival(){
- mode="survival";chapter=0;enemyIndex=0;startFight();
-}
-function startFight(){
- hp=100;enemyHp=100;blocking=false;gameActive=true;
- document.getElementById("menu").classList.add("hidden");
- document.getElementById("controls").classList.remove("hidden");
- updateHUD();
- showMessage(t().intro);
-}
-function updateHUD(){
- document.getElementById("playerHP").style.width=hp+"%";
- document.getElementById("enemyHP").style.width=enemyHp+"%";
- document.getElementById("playerName").textContent="Sinterklaas";
- document.getElementById("enemyName").textContent=currentEnemy();
- document.getElementById("chapter").textContent=
-  "HOOFDSTUK "+(chapter+1)+" — "+t().chapters[chapter%3];
- document.getElementById("enemy").style.filter=
-  enemyIndex===1?"brightness(.7)":"none";
-}
-function currentEnemy(){
- if(mode==="story"){
-  if(chapter===0)return t().enemies[0];
-  if(chapter===1)return t().enemies[2];
-  return t().enemies[3];
+function hit(target,damage){
+ if(target.block&&target.face===-Math.sign(target.vx||1)){
+  damage*=.2;
  }
- return t().enemies[enemyIndex%3];
-}
-function showMessage(message){
- document.getElementById("message").textContent=message;
-}
-function attack(){
- if(!gameActive)return;
- enemyHp-=18+Math.floor(Math.random()*9);
- animate("player");
- if(enemyHp<=0){enemyHp=0;updateHUD();victory();return}
- enemyTurn();updateHUD();
-}
-function throwFood(){
- if(!gameActive)return;
- enemyHp-=12;
- showMessage("🥜");
- if(enemyHp<=0){enemyHp=0;updateHUD();victory();return}
- enemyTurn();updateHUD();
-}
-function block(){
- if(!gameActive)return;
- blocking=true;
- showMessage("🛡️");
- setTimeout(()=>blocking=false,1000);
-}
-function animate(id){
- const el=document.getElementById(id);
- el.style.transform="translateX("+ (id==="player"?35:-35)+"px)";
- setTimeout(()=>el.style.transform="",150);
-}
-function enemyTurn(){
- if(!gameActive)return;
- let damage=blocking?3:12+Math.floor(Math.random()*7);
- hp=Math.max(0,hp-damage);
- blocking=false;
- animate("enemy");
- if(hp<=0){
-  gameActive=false;showMessage(t().lose);
-  setTimeout(showMenu,1800);
+ target.hp=Math.max(0,target.hp-damage);
+ target.stun=.22;
+ target.vx+=-target.face*100;
+ shake=7;
+ for(let i=0;i<8;i++){
+  particles.push({x:target.x,y:target.y-90,vx:(Math.random()-.5)*180,vy:-Math.random()*180,life:.3});
  }
- updateHUD();
+ if(target.hp<=0)finish(target===enemy);
 }
-function victory(){
- gameActive=false;
- enemiesDefeated++;
- showMessage(t().win);
- setTimeout(()=>{
-  if(mode==="story"){
-   if(chapter===0){
-    enemyIndex++;
-    if(enemyIndex<6){startFight();return}
-    chapter=1;enemyIndex=0;
-   }else if(chapter===1){
-    chapter=2;enemyIndex=0;
-   }else{
-    showMessage(t().complete);
-    setTimeout(showMenu,2200);return;
-   }
-  }else if(mode==="tournament"){
-   enemyIndex++;
-   if(enemyIndex>=5){showMessage(t().complete);setTimeout(showMenu,2200);return}
-  }else{
-   enemyIndex++;
+
+function inputMove(f,dt,isHero){
+ let left=isHero?keys.a:enemy.x>hero.x+125;
+ let right=isHero?keys.d:enemy.x<hero.x-125;
+ f.block=isHero?!!keys.shift:false;
+ f.crouch=isHero?!!keys.s:false;
+ if(f.stun>0){f.stun-=dt;f.vx*=.88;return}
+ if(left&&!f.block){f.vx-=1200*dt;f.walk+=dt*12}
+ else if(right&&!f.block){f.vx+=1200*dt;f.walk+=dt*12}
+ else f.vx*=Math.pow(.001,dt);
+ f.vx=Math.max(-260,Math.min(260,f.vx));
+ if(isHero){
+  if(keys.w&&!f.air){f.vy=-570;f.air=true;keys.w=false}
+  if(keys.hand){attack(f,"hand");keys.hand=false}
+  if(keys.kick){attack(f,"kick");keys.kick=false}
+  if(keys.throw){projectile(f);keys.throw=false}
+ }else{
+  if(f.cool<=0&&Math.abs(enemy.x-hero.x)<155&&Math.random()<dt*1.6){
+   attack(f,Math.random()>.5?"kick":"hand");
   }
-  showMessage(t().next);
-  startFight();
- },1300);
+ }
 }
-document.addEventListener("keydown",e=>{
- if(e.key==="j"||e.key==="J")attack();
- if(e.key==="k"||e.key==="K")throwFood();
- if(e.key==="l"||e.key==="L")block();
+function update(f,dt){
+ f.cool=Math.max(0,f.cool-dt);
+ f.attack=Math.max(0,f.attack-dt);
+ if(f.air){f.vy+=1450*dt;f.y+=f.vy*dt;
+  if(f.y>=ground){f.y=ground;f.vy=0;f.air=false}
+ }
+ f.x+=f.vx*dt;
+ f.x=Math.max(55,Math.min(W-55,f.x));
+}
+function face(){
+ hero.face=hero.x<enemy.x?1:-1;
+ enemy.face=-hero.face;
+}
+function combat(){
+ for(const f of [hero,enemy]){
+  if(f.attack>0&&f.frame===0){
+   f.frame=1;
+   let target=f===hero?enemy:hero;
+   let range=f.attackType==="kick"?125:95;
+   if(Math.abs(target.x-f.x)<range&&Math.abs(target.y-f.y)<100){
+    hit(target,f.attackType==="kick"?13:10);
+   }
+  }
+ }
+}
+function drawFighter(f){
+ let x=f.x,y=f.y;
+ ctx.save();ctx.translate(x,y);ctx.scale(f.face,1);
+ let moving=Math.abs(f.vx)>15&&!f.air;
+ let swing=f.attack>0?1:0;
+ let crouch=f.crouch?18:0;
+ let bob=moving?Math.sin(f.walk)*3:0;
+ ctx.translate(0,bob);
+ // Shadow
+ ctx.fillStyle="#100b12aa";ctx.beginPath();ctx.ellipse(0,0,43,9,0,0,7);ctx.fill();
+ // Legs
+ ctx.strokeStyle=f.type==="hero"?"#eee0ca":"#29232b";
+ ctx.lineWidth=12;ctx.lineCap="round";
+ ctx.beginPath();
+ ctx.moveTo(-12,-38+crouch);ctx.lineTo(-18+(moving?Math.sin(f.walk)*12:0),-5);ctx.lineTo(-22,0);
+ ctx.moveTo(12,-38+crouch);ctx.lineTo(22+(moving?-Math.sin(f.walk)*12:0),-5);ctx.lineTo(25,0);
+ ctx.stroke();
+ // Body
+ ctx.fillStyle=f.type==="hero"?"#a51f32":"#29232c";
+ ctx.fillRect(-25,-112+crouch,50,75);
+ ctx.fillStyle="#d6b36b";ctx.fillRect(-25,-112+crouch,50,5);
+ // Arms
+ ctx.strokeStyle=f.type==="hero"?"#b92337":"#28222b";
+ ctx.lineWidth=13;
+ let reach=swing?(f.attackType==="hand"?48:28):0;
+ ctx.beginPath();
+ ctx.moveTo(-18,-98+crouch);ctx.lineTo(-28,-65+crouch);
+ ctx.moveTo(18,-98+crouch);ctx.lineTo(28+reach,-75+crouch);
+ ctx.stroke();
+ // Head
+ ctx.fillStyle="#c68e67";ctx.beginPath();ctx.arc(0,-132+crouch,23,0,7);ctx.fill();
+ if(f.type==="hero"){
+  ctx.fillStyle="#eee8d8";ctx.beginPath();ctx.moveTo(-22,-127+crouch);ctx.lineTo(0,-96+crouch);ctx.lineTo(22,-127+crouch);ctx.fill();
+  ctx.fillStyle="#ad1f31";ctx.beginPath();ctx.moveTo(-25,-151+crouch);ctx.lineTo(0,-190+crouch);ctx.lineTo(25,-151+crouch);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#f1dfbd";ctx.fillRect(-28,-153+crouch,56,7);
+  ctx.strokeStyle="#d7b35c";ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-158+crouch,12,Math.PI,0);ctx.stroke();
+ }else{
+  ctx.fillStyle="#287b9b";ctx.fillRect(-25,-157+crouch,50,9);
+  ctx.strokeStyle="#e3b94e";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(15,-155+crouch);ctx.quadraticCurveTo(35,-188+crouch,42,-195+crouch);ctx.stroke();
+ }
+ // Weapon/staff
+ if(f.type==="hero"){
+  ctx.strokeStyle="#d8b15d";ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(-37,-100+crouch);ctx.lineTo(-48,-10);ctx.stroke();
+ }
+ ctx.restore();
+}
+function drawBackground(){
+ let g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#253d58");g.addColorStop(.58,"#a16d52");g.addColorStop(1,"#34252a");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // distant buildings
+ ctx.fillStyle="#302b3b";
+ for(let i=0;i<12;i++){
+  let x=i*W/10;
+  ctx.fillRect(x,ground-150-(i%3)*35,W/15,150+(i%3)*35);
+  ctx.fillStyle="#d4a45a";ctx.fillRect(x+12,ground-130-(i%3)*35,8,18);
+  ctx.fillStyle="#302b3b";
+ }
+ ctx.fillStyle="#4a372d";ctx.fillRect(0,ground,W,H-ground);
+ ctx.fillStyle="#806044";ctx.fillRect(0,ground,W,6);
+}
+function draw(){
+ ctx.save();
+ if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.8}
+ drawBackground();
+ drawFighter(hero);drawFighter(enemy);
+ for(const p of projectiles){
+  ctx.fillStyle="#d6a64b";ctx.beginPath();ctx.arc(p.x,p.y,8,0,7);ctx.fill();
+ }
+ for(const p of particles){
+  ctx.fillStyle="#f3c76e";ctx.fillRect(p.x,p.y,4,4);
+ }
+ ctx.restore();
+}
+function loop(ts){
+ let dt=Math.min((ts-last)/1000||0,.033);last=ts;
+ if(active){
+  time-=dt;
+  if(time<=0)finish(hero.hp>enemy.hp);
+  inputMove(hero,dt,true);
+  inputMove(enemy,dt,false);
+  update(hero,dt);update(enemy,dt);face();combat();
+  projectiles.forEach(p=>{
+   p.x+=p.vx*dt;
+   let target=p.owner===hero?enemy:hero;
+   if(Math.abs(p.x-target.x)<25&&Math.abs(p.y-(target.y-80))<35){
+    hit(target,9);p.dead=true;
+   }
+   if(p.x<0||p.x>W)p.dead=true;
+  });
+  projectiles=projectiles.filter(p=>!p.dead);
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});
+  particles=particles.filter(p=>p.life>0);
+  document.querySelector("#hp1").style.width=hero.hp+"%";
+  document.querySelector("#hp2").style.width=enemy.hp+"%";
+  document.querySelector("#timer").textContent=Math.ceil(time);
+ }
+ draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+addEventListener("keydown",e=>{
+ let k=e.key.toLowerCase();
+ keys[k]=true;
+ if(k==="j")keys.hand=true;
+ if(k==="k")keys.kick=true;
+ if(k===" "){keys.w=true;e.preventDefault()}
 });
-updateLanguage();
-updateHUD();
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+canvas.addEventListener("mousedown",e=>{
+ if(e.button===0)keys.hand=true;
+ if(e.button===2)keys.kick=true;
+});
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+canvas.addEventListener("wheel",e=>{e.preventDefault();keys.throw=true},{passive:false});
+
+document.querySelectorAll("[data-key]").forEach(b=>{
+ const k=b.dataset.key;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));
+});
+document.querySelectorAll("[data-action]").forEach(b=>{
+ b.addEventListener("pointerdown",e=>{
+  e.preventDefault();keys[b.dataset.action]=true;
+ });
+});
 </script>
 </body>
 </html>
